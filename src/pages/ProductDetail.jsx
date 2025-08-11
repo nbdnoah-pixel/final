@@ -1,0 +1,4 @@
+import React from 'react'
+import { useParams, useNavigate } from 'react-router-dom'
+import { products } from '../products'
+export default function ProductDetail(){const {id}=useParams();const p=products.find(x=>x.id===parseInt(id));const nav=useNavigate();if(!p) return <div className='p-8'>Not found</div>;return (<div className='max-w-4xl mx-auto px-6 py-12'><div className='grid md:grid-cols-2 gap-8'><img src={p.image} className='w-full h-96 object-cover'/><div><h1 className='text-2xl font-semibold'>{p.name}</h1><p className='mt-4 text-slate-600'>${p.price}</p><p className='mt-4'>{p.description}</p><div className='mt-6 flex gap-3'><button className='bg-black text-white px-4 py-2 rounded' onClick={()=>{const raw=localStorage.getItem('diana_cart');const cart=raw?JSON.parse(raw):{};if(cart[p.id]) cart[p.id].qty+=1;else cart[p.id]={product:p,qty:1};localStorage.setItem('diana_cart',JSON.stringify(cart));nav('/cart');}}>Add to cart</button></div></div></div></div>)}
